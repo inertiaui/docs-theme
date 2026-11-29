@@ -875,6 +875,7 @@ body {
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0;
+    line-height: 20px;
     padding: 11px 12px;
     color: var(--on-surface-mute);
     border: 0;
@@ -936,9 +937,29 @@ body {
         border-radius: 0;
     }
 
+    /* Keep the tabs on one row that scrolls sideways, since wrapped rows read as
+       separate tab bars. The cut-off last tab shows that more tabs follow. */
     .vp-code-group .tabs {
         margin: 0 !important;
         padding: 0 12px !important;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+    }
+
+    .vp-code-group .tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .vp-code-group .tabs label {
+        flex: none;
+        white-space: nowrap;
+    }
+
+    .vp-code-group .tabs input:checked + label::after {
+        bottom: 0;
     }
 
     .vp-doc div[class*='language-'] .lang {
