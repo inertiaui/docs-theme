@@ -360,14 +360,6 @@ export function createInertiaUiSeoTransform({
                 inLanguage: 'en-US',
                 publisher: { '@id': ids.organization },
                 about: { '@id': ids.software },
-                potentialAction: {
-                    '@type': 'SearchAction',
-                    target: {
-                        '@type': 'EntryPoint',
-                        urlTemplate: `${siteUrl}/?q={search_term_string}`,
-                    },
-                    'query-input': 'required name=search_term_string',
-                },
             }
             head.push(['script', { type: 'application/ld+json' }, JSON.stringify(withJsonLdDefaults(website))])
             head.push(['script', { type: 'application/ld+json' }, JSON.stringify(withJsonLdDefaults(organizationEntity))])
