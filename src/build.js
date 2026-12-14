@@ -4,6 +4,10 @@ import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 
+import { resolveConfig } from 'vitepress'
+
+import { prefixMarkdownLinksInDirectory } from './markdown-links.js'
+
 const args = process.argv.slice(2)
 const redirects = []
 let outDir = null
@@ -72,6 +76,12 @@ if (outDir) {
 }
 
 run('vitepress', buildArgs)
+
+// Resolve the config the way `vitepress build` does, so it has the production base and outDir.
+process.env.NODE_ENV = 'production'
+const siteConfig = await resolveConfig(process.cwd(), 'build', 'production')
+
+prefixMarkdownLinksInDirectory(outDir ? path.resolve(outDir) : siteConfig.outDir, siteConfig.site.base)
 
 if (redirects.length > 0) {
     const targetDir = path.resolve(outDir ?? 'dist')
