@@ -19,9 +19,9 @@ export function inertiaUiHead(entries = []) {
                   [
                       'script',
                       {
-                          async: '',
-                          src: 'https://analytics.ahrefs.com/analytics.js',
-                          'data-key': 'A06g5iU8TH9IWlCPkl0/OQ',
+                          type: 'module',
+                          src: 'https://static.cloudflareinsights.com/beacon.min.js',
+                          'data-cf-beacon': '{"token": "f6dd5106daaa492194497d141e7f4144"}',
                       },
                   ],
               ]
